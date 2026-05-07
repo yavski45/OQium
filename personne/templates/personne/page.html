@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="text-3xl font-bold text-center text-purple-500 mt-8 mb-4">Mon profil</h1>
+
+<form action="" method="post" enctype="multipart/form-data" class="flex justify-center pt-4">
+    {% csrf_token %}
+    <div class="card bg-base-100 w-full max-w-md shrink-0 shadow-2xl">
+        <div class="card-body">
+            <fieldset class="fieldset">
+                <h2 class="text-xl font-semibold text-gray-700 mb-2">Informations personnelles</h2>
+                <label class="label">Prénom</label>
+                {{ U_f.first_name }}
+                <label class="label">Nom</label>
+                {{ U_f.last_name }}
+                <label class="label">Email</label>
+                {{ U_f.email }}
+
+                <h2 class="text-xl font-semibold text-gray-700 mt-6 mb-2">Photo de profil</h2>
+                {{ P_f.photo }}
+
+                <button type="submit" class="btn btn-neutral bg-purple-500 mt-6">Mettre à jour</button>
+            </fieldset>
+        </div>
+    </div>
+</form>
+
+{% endblock content %}

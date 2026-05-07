@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+
+
+
+{% block content %}
+
+
+<p class="text-black text-2xl m-5 mr-5 pt-4  text-center">Connexion</p>
+
+
+<form action="" method="POST" class="flex justify-center pt-4">
+    {% csrf_token %}
+    <div class="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl ">
+      <div class="card-body ">
+        <fieldset class="fieldset"> 
+          <label class="label"></label>
+          <input type="" name="username" class="input my-2 outline outline-none" placeholder="username" />
+        
+          <label class="label"></label>
+          <input name="password" type="password" class="input my-2 outline outline-none" placeholder="Password" />
+        
+          <button class="btn bg-cyan-500 btn-neutral bg-purple-500 mt-4">Se connecter</button>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</div>  
+
+</form>
+ 
+{% endblock content %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+
+<div class="flex justify-center pt-4">
+    <div class="card bg-base-100 w-full max-w-md shrink-0 shadow-2xl">
+        <div class="card-body">
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">Ajouter une vidéo</h2>
+            <form action="" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <div>
+               {{ form.titre }}
+                
+               {{ form.description }}
+                
+               
+               {{ form.video }}
+                </div>
+
+                <button type="submit" class="btn btn-neutral bg-purple-500 mt-4">Ajouter</button>
+            </form>  
+        </div>
+    </div>  
+
+
+{% endblock %}
+
+
+
+

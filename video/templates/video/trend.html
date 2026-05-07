@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+
+
+
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-purple-600 mb-8">Mes Vidéos</h1>
+    
+    <h2 class="text-2xl font-semibold text-gray-800"> Vidéos de {{ request.user.username }}</h2>
+    {% if trend %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for u in trend %}
+                <div class="card bg-base-100 shadow-xl">
+                    <div class="card-body">
+                        <h2 class="card-title text-xl font-bold text-gray-800">{{ u.titre }}</h2>
+                        <p class="text-gray-600 mt-2 text-sm">{{ u.description }}</p>
+                         
+                        <div class="relative mt-4 rounded-lg overflow-hidden bg-black">
+                            <video width="100%" height="250" src="{{ u.video.url }}" type="video/mp4" controls class="rounded-lg"></video>
+                        </div>
+                    </div>
+                </div>   
+            {% endfor %} 
+        </div>
+    {% else %}
+        <p class="text-gray-600">Vous n'avez pas encore de vidéos.</p>
+    {% endif %}
+</div>
+
+
+
+{% endblock %} 

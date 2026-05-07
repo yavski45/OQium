@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<p class="text-black text-2xl m-5 mr-5 pt-4 text-center">Inscription</p>
+
+<form action="" method="POST" class="flex justify-center pt-4">
+    {% csrf_token %}
+
+    <div class="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
+        <div class="card-body">
+            <fieldset class="fieldset">
+                <!-- Afficher les erreurs non liées à un champ spécifique -->
+                <label class="label">Nom d'utilisateur</label>
+                {{ form.username }}
+                <label class="label">Email</label>
+                {{ form.email }}
+                <label class="label">Mot de passe</label>
+                {{ form.password1 }}
+                <label class="label">Confirmer le mot de passe</label>
+                {{ form.password2 }}  
+                <button class="btn btn-neutral bg-purple-500 mt-4">S'inscrire</button>
+            </fieldset>
+        </div>
+    </div>  
+</form>
+
+{% endblock content %}
+
+
